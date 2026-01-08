@@ -73,6 +73,7 @@ services:
     volumes:
       - ./logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro,Z
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro,Z
+      - /mnt/c/Users/ADMIN/Downloads/elk-logs:/usr/share/logstash/logs:ro
     ports:
       - 5044:5044
       - 50000:50000/tcp
@@ -81,6 +82,8 @@ services:
     environment:
       LS_JAVA_OPTS: -Xms256m -Xmx256m
       LOGSTASH_INTERNAL_PASSWORD: ${LOGSTASH_INTERNAL_PASSWORD:-}
+      ELASTIC_USERNAME: elastic
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
     networks:
       - elk
     depends_on:
@@ -103,6 +106,16 @@ services:
     depends_on:
       - elasticsearch
     restart: unless-stopped
+
+
+  ml_api:
+    build:
+      context: ./ml_service
+    ports:
+      - "5000:5000"
+    networks:
+      - elk
+
 
 networks:
   elk:

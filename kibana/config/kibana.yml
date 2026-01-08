@@ -24,7 +24,7 @@ elasticsearch.password: ${KIBANA_SYSTEM_PASSWORD}
 ## https://www.elastic.co/guide/en/kibana/current/kibana-encryption-keys.html
 #
 #xpack.security.encryptionKey:
-#xpack.encryptedSavedObjects.encryptionKey:
+xpack.encryptedSavedObjects.encryptionKey: "123456789987654321123456789987654321"
 #xpack.reporting.encryptionKey:
 
 ## Fleet
